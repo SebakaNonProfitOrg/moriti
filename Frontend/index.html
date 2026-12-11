@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf5ee">
+<title>Moriti: A shade for every South African voice</title>
+<meta name="description" content="Speak, listen and write in your language, region by region. Together we build an open dataset that teaches machines how South Africa really sounds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="2.5" width="6" height="12" rx="3"/>
+    <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/>
+    <path d="M12 18v3.5"/>
+  </symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Moriti home">
+        <span class="brand-mark"><svg aria-hidden="true"><use href="#mic"/></svg></span>
+        Moriti
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#languages">Languages</a></li>
+        <li><a href="#guidelines">Guidelines</a></li>
+        <li><a href="#github">GitHub</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="#signin">Sign in</a>
+        <a class="btn btn-primary" href="#consent">Join Moriti</a>
+        <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="view-home">
+  <section class="wrap hero" id="about">
+    <div>
+      <span class="tag">Moriti · Setswana for “shade”</span>
+      <h1>A shade for every South African voice.</h1>
+      <p class="lede">Speak, listen and write in your language, region by region. Together we build an open dataset that teaches machines how South Africa really sounds.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href="#consent">Start speaking</a>
+        <a class="btn btn-lg" href="#write">Add a sentence</a>
+      </div>
+      <p class="fineprint">Free · Open source · 18+ · Consent recorded for every recording</p>
+    </div>
+
+    <div class="recorder" id="speak">
+      <div class="chips">
+        <span class="chip chip-lang">Setswana</span>
+        <span class="chip chip-region" id="region-chip">Gauteng</span>
+      </div>
+      <p class="prompt">“Dumela, ke itumelela go go bona.”</p>
+      <button class="rec-btn" id="rec-btn" aria-pressed="false" aria-label="Record this sentence">
+        <svg class="icon-mic" aria-hidden="true"><use href="#mic"/></svg>
+        <svg class="icon-stop" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
+      </button>
+      <p class="rec-label" id="rec-label" aria-live="polite">Tap to record</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="languages">
+    <div class="regions">
+      <h2>Every language, every region</h2>
+      <p>The same language sounds different across the country. You tell us the region you grew up in, and we use it to label accents so the models learn all of them. Province level only, never your address.</p>
+      <ul class="province-list" id="provinces">
+        <li><button class="province" aria-pressed="false">Eastern Cape</button></li>
+        <li><button class="province" aria-pressed="false">Free State</button></li>
+        <li><button class="province" aria-pressed="true">Gauteng</button></li>
+        <li><button class="province" aria-pressed="false">KwaZulu-Natal</button></li>
+        <li><button class="province" aria-pressed="false">Limpopo</button></li>
+        <li><button class="province" aria-pressed="false">Mpumalanga</button></li>
+        <li><button class="province" aria-pressed="false">North West</button></li>
+        <li><button class="province" aria-pressed="false">Northern Cape</button></li>
+        <li><button class="province" aria-pressed="false">Western Cape</button></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap help" id="guidelines">
+    <h2>Three ways to help</h2>
+    <ul class="help-grid">
+      <li class="help-card">
+        <h3>Speak</h3>
+        <p>Read short sentences aloud in your language.</p>
+      </li>
+      <li class="help-card">
+        <h3>Listen</h3>
+        <p>Check clips from others: does the audio match the text?</p>
+      </li>
+      <li class="help-card" id="write">
+        <h3>Write</h3>
+        <p>Add new sentences and review the ones others submit.</p>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<main id="view-consent" hidden>
+  <div class="consent-wrap">
+    <section class="consent" aria-labelledby="consent-title">
+      <span class="step-tag">Step 1 of 2 · Your privacy</span>
+      <h1 id="consent-title">Before you record</h1>
+      <p class="sub">Your voice is personal information. Here is exactly what happens to it, in plain language.</p>
+
+      <dl class="facts">
+        <div class="facts-row"><dt>What we collect</dt><dd>Your voice recordings, sentences you write, and the language you speak. Region, age range and gender are optional.</dd></div>
+        <div class="facts-row"><dt>Why</dt><dd>To train and test open speech and language models for South African languages.</dd></div>
+        <div class="facts-row"><dt>Who can use it</dt><dd>Anyone, under the open licence chosen for each dataset release.</dd></div>
+        <div class="facts-row"><dt>Where it is stored</dt><dd>Servers in [region to be confirmed]. Access is limited to the project team.</dd></div>
+        <div class="facts-row"><dt>Your rights</dt><dd>Withdraw consent and delete your recordings any time before they are published in a dataset release.</dd></div>
+      </dl>
+
+      <p class="note">Once a dataset version is published, copies others have downloaded cannot be recalled. Recordings not yet published can always be deleted.</p>
+
+      <ul class="checks">
+        <li><label class="check"><input type="checkbox" id="c-age" checked> I am 18 or older, or I have a parent or guardian’s permission.</label></li>
+        <li><label class="check"><input type="checkbox" id="c-consent" checked> I consent to my recordings and sentences being included in the open dataset.</label></li>
+        <li><label class="check"><input type="checkbox" id="c-optional"> Optional: share my region, age range and gender to help check the models are fair.</label></li>
+      </ul>
+
+      <div class="actions">
+        <a class="btn btn-lg" href="#home">Back</a>
+        <button class="btn btn-primary btn-lg" id="agree-btn" type="button">I agree, create account</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer" id="github">
+  <div class="wrap footer-inner">
+    <span><a href="#github">Open source on GitHub</a> · POPIA-aligned consent · <a href="#contact">Contact</a></span>
+    <span>© Moriti</span>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
